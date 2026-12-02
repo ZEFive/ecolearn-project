@@ -1,0 +1,430 @@
+/* ===================== EcoLearn - style.css
+   Urutan: Reset -> Variabel -> Komponen umum -> Header ->
+   Hero -> Features -> Footer -> Responsive
+   Bagian yang diperbaiki ditandai: DIUBAH ===================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+/* ===================== RESET STYLE ===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===================== COLOR VARIABLES ===================== */
+:root {
+    --green: #1f9d45;
+    --green-dark: #17803a;
+    --green-light: #dcf5df;
+    --forest: #173a2c; /* footer */
+    --forest-dark: #10281e; /* bar copyright */
+    --text: #0b1220;
+    --text-muted: #4b5563;
+    --border: #e5e7eb;
+    --bg-soft: #f8fafc;
+}
+
+/* ===================== FUNDAMENTALS AND COMMON COMPONENTS ===================== */
+body {
+    font-family: "Inter", sans-serif;
+    color: var(--text);
+    line-height: 1.5;
+    /* background: linear-gradient(greenyellow, aquamarine) no-repeat local; */
+    /* background-repeat: no-repeat; */
+    /* background-attachment: local; */
+}
+
+a {
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* gambar tidka boleh melebihi lebar induknya. display: block menghilangkan celah kecil di bagian bawah gambar */
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: 1380px; /* labar umum utk layar dekstop dan laptop */
+    margin: 0 auto; /* untuk menengahkan konten */
+    padding: 0 48px; /* jarak kiri dan kanan konten */
+}
+
+/* Tombol: class dasar (.btn) + variasi (--primary, --outline, --small */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 32px;
+    border-radius: 999px;
+    font-size: 18px;
+    font-weight: 500;
+    white-space: nowrap; /* teks tombol tidak boleh patah baris */
+    transition:
+        background-color 0.2s,
+        color 0.2s;
+}
+
+.btn--primary {
+    background-color: var(--green);
+    color: white;
+}
+
+.btn--primary:hover {
+    color: var(--green);
+    background-color: white;
+    border: 1px solid var(--green);
+}
+
+.btn--outline {
+    border: 2px solid var(--text);
+    color: var(--text);
+    background: white;
+}
+
+.btn--outline:hover {
+    background: var(--text);
+    color: white;
+}
+
+.btn--small {
+    padding: 12px 18px;
+    font-size: 16px;
+    border-radius: 12px;
+}
+
+/* Logo (dipakai di header dan footer) */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0; /* logo tidak boleh ikut menyusut */
+}
+
+.logo__icon {
+    height: 60px;
+    width: auto;
+}
+
+.logo__text {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    color: var(--forest-dark);
+    white-space: nowrap; /* EcoLearn tidak boleh patah */
+}
+
+.logo__text span {
+    color: var(--green);
+}
+
+/* Versi footer: lebih kecil, teks putih */
+.logo--light .logo__icon {
+    height: 54px;
+}
+
+.logo--light .logo__text {
+    font-size: 32px;
+}
+
+/* ===================== HEADER ===================== */
+.header {
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 90px;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-shrink: 0; /* menu tidak boleh diperas atau menyusut */
+}
+
+.nav__list {
+    display: flex;
+    gap: 8px;
+}
+
+.nav__link {
+    display: block;
+    padding: 12px 14px;
+    font-size: 18px;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: border-bottom 0.4s ease;
+}
+
+.nav__link:hover {
+    border-bottom: 2px solid var(--green-dark);
+    color: var(--text-muted);
+}
+
+/* ===================== HERO ===================== */
+.hero {
+    background: var(--bg-soft);
+    padding: 70px 0 60px;
+}
+
+.hero__inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero__title {
+    font-size: 76px;
+    font-weight: bold;
+    line-height: 1.05;
+    letter-spacing: -2px;
+}
+
+/* Kata "Better": hijau + garis lengkung di bawahnya.
+   Garis dibuat dari ::after yang hanya punya border-bawah,
+   lalu border-radius: 50% melengkungkannya */
+.highlight {
+    position: relative;
+    display: inline-block;
+    color: var(--green);
+}
+
+.highlight::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    left: 0;
+    bottom: -8px;
+    height: -20px;
+    border-bottom: 4px solid var(--green);
+    border-radius: 50%;
+}
+
+.hero__buttons {
+    display: flex;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.hero__image img {
+    width: 100%;
+    height: auto;
+}
+
+/* ===================== FEATURES ===================== */
+.features {
+    padding: 40px 0 50px;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.section-subtitle {
+    margin-top: 4px;
+    font-size: 20px;
+    color: var(--text-muted);
+}
+
+.section-line {
+    width: 64px;
+    height: 4px;
+    margin: 18px auto 0;
+    border-radius: 4px;
+    background: var(--green);
+}
+
+.features__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 40px;
+    cursor: pointer;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 24px 32px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-align: left;
+}
+
+/* Lingkaran hijau mudah berisi ikon */
+.card__icon {
+    flex-shrink: 0; /* supaya lingkaran tidak mengecil */
+    display: grid;
+    place-items: center;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: var(--green-light);
+}
+
+/* Ikon Font Awesome diatur seperti teks: pakai font-size & color */
+.card__icon i {
+    font-size: 40px;
+    color: var(--green);
+}
+
+.card__body {
+    min-width: 0; /* teks boleh turun baris, tidak mendorong kartu */
+}
+
+.card__title {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.card__text {
+    margin-top: 6px;
+    font-size: 18px;
+    color: var(--text-muted);
+}
+
+/* FOOTER */
+.footer__main {
+    background: var(--forest);
+    color: white;
+    padding: 24px 0;
+}
+
+.footer__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer__brand {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.footer__divider {
+    width: 1px;
+    height: 52px;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.footer__tagline {
+    font-size: 20px;
+}
+
+.footer__social {
+    display: flex;
+    gap: 24px;
+}
+
+.footer__social a {
+    font-size: 34px; /* ukuran ikon */
+    color: white;
+    transition: opacity 0.2s;
+}
+
+.footer__social a:hover {
+    opacity: 0.7;
+}
+
+.footer__bottom {
+    background: var(--forest-dark);
+    color: #e5e7eb;
+    text-align: center;
+    padding: 16px 0;
+}
+
+/* ===================== RESPONSIVE ===================== */
+/* Urutan WAJIB dari lebar besar ke kecil, karena aturan
+   yang di bawah menimpa aturan yang di atas. */
+/* Tablet */
+@media (max-width: 1200px) {
+    .hero__title {
+        font-size: 60px;
+    }
+    .features__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* hedaer di perkecil supaya muat di layar menengah */
+@media (max-width: 1000px) {
+    .container {
+        padding: 0 24px;
+    }
+    .logo__text {
+        font-size: 32px;
+    }
+    .logo__icon {
+        height: 48px;
+    }
+}
+
+/* Menu di sembunyikan jika sudah terlalu sempit */
+@media (max-width: 900px) {
+    .nav__list {
+        display: none;
+    }
+}
+
+/* HP */
+@media (max-width: 800px) {
+    .hero__inner {
+        grid-template-columns: 1fr;
+    }
+    .hero__tile {
+        font-size: 42px;
+        letter-spacing: -1px;
+    }
+    .hero__desc {
+        font-size: 18px;
+    }
+    .hero__desc br {
+        display: none;
+    }
+    .hero__buttons {
+        flex-wrap: nowrap;
+    }
+
+    .card {
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .footer__inner {
+        flex-direction: column;
+        gap: 24px;
+    }
+    .footer__brand {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+    .footer__divider {
+        display: none;
+    }
+}
